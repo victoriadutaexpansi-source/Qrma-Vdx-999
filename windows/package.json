@@ -6,10 +6,11 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --config electron-builder.json --win"
+    "dist:win": "electron-builder --config electron-builder.json --win --ia32",
+    "dist:win32": "electron-builder --config electron-builder.json --win --ia32"
   },
   "devDependencies": {
-    "electron": "^35.0.0",
-    "electron-builder": "^26.0.12"
+    "electron": "22.3.27",
+    "electron-builder": "^24.13.3"
   }
 }

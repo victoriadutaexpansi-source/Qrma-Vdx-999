@@ -22,11 +22,11 @@
     "target": [
       {
         "target": "nsis",
-        "arch": ["x64"]
+        "arch": ["ia32"]
       },
       {
         "target": "portable",
-        "arch": ["x64"]
+        "arch": ["ia32"]
       }
     ]
   },
@@ -34,6 +34,10 @@
     "oneClick": false,
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
-    "shortcutName": "Quantum Analyzer QRMA 999"
+    "shortcutName": "Quantum Analyzer QRMA 999",
+    "artifactName": "Quantum-Analyzer-QRMA999-Setup-Win7-32bit.${ext}"
+  },
+  "portable": {
+    "artifactName": "Quantum-Analyzer-QRMA999-Portable-Win7-32bit.${ext}"
   }
 }

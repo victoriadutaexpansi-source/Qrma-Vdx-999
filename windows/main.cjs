@@ -171,6 +171,9 @@ ipcMain.handle('window:isFullscreen', () => {
   return mainWindow ? mainWindow.isFullScreen() : false;
 });
 
+app.commandLine.appendSwitch('enable-web-bluetooth');
+app.commandLine.appendSwitch('enable-features', 'WebBluetooth');
+
 app.whenReady().then(createWindow);
 
 app.on('window-all-closed', () => {

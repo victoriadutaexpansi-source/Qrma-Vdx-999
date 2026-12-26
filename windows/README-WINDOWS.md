@@ -1,34 +1,33 @@
-# Proyek Windows — Quantum Analyzer QRMA 999
+# Proyek Windows 7 32-bit — Quantum Analyzer QRMA 999
 
-Folder ini berisi konfigurasi Electron untuk mengemas aplikasi web **Quantum Analyzer QRMA 999** menjadi aplikasi desktop Windows offline (`.exe` installer NSIS dan versi portabel x64).
+Folder ini berisi konfigurasi **Electron 22.3.27 (Chromium 108, ia32 / 32-bit)** agar aplikasi **Quantum Analyzer QRMA 999** dapat berjalan secara native di **Windows 7 SP1 32-bit** (serta tetap dapat dijalankan di Windows 7/8/10/11 64-bit).
+
+## Mengapa Electron 22.3.27?
+
+Electron 22.3.27 adalah versi resmi terakhir yang mendukung **Windows 7 32-bit (`ia32`)** sekaligus sudah mendukung **WebHID** (untuk alat USB **QRMA 999**, `VID 0x5608 / PID 0x0808`) dan **Web Bluetooth** (untuk printer termal **58mm**).
 
 ## Isi Folder
 
-- `package.json` — Konfigurasi dependensi `electron` dan `electron-builder`
-- `main.cjs` — Proses utama Electron (jendela lanskap `1366×768`, server lokal `127.0.0.1` untuk folder `dist/` agar seluruh aset gambar organ terbaca offline)
+- `package.json` — Konfigurasi dependensi `electron@22.3.27` dan `electron-builder@^24.13.3` dengan target `ia32`
+- `main.cjs` — Proses utama Electron (mode lanskap, server offline `127.0.0.1`, izin WebHID QRMA 999 & Web Bluetooth 58mm)
 - `preload.cjs` — Jembatan aman untuk tombol Layar Penuh (`F11`) dan tutup jendela
-- `electron-builder.json` — Konfigurasi installer NSIS dan versi portabel x64
+- `electron-builder.json` — Konfigurasi installer NSIS dan versi portabel 32-bit (`ia32`)
 - `icon.png` — Ikon aplikasi Windows
 - `build-windows.bat` — Skrip build otomatis satu klik di Windows
 
-## Cara Build `.exe` di Windows
+## Cara Build `.exe` Windows 7 32-bit
 
-1. Pastikan **Node.js (LTS)** sudah terpasang di komputer Windows.
-2. Klik dua kali `windows\build-windows.bat`, atau jalankan perintah berikut di Command Prompt / PowerShell:
+1. Pastikan **Node.js 22 (LTS)** sudah terpasang di komputer build Windows (atau jalankan workflow GitHub Actions **Build Quantum Analyzer EXE**).
+2. Klik dua kali `windows\build-windows.bat`, atau jalankan:
 
 ```bat
 npm install
 npm run build
 cd windows
 npm install
-npm run dist:win
+npm run dist:win32
 ```
 
-3. Setelah selesai, file hasil build tersedia di folder `windows\release\`:
-   - `Quantum Analyzer QRMA 999 Setup 1.0.0.exe` (installer)
-   - `Quantum Analyzer QRMA 999 1.0.0.exe` (portabel)
-
-## Catatan
-
-- Untuk menjalankan versi pengembangan desktop tanpa membuat `.exe`, jalankan `npm run build` di folder utama, lalu `cd windows && npm start`.
-- Aplikasi menyimpan riwayat pemeriksaan secara lokal di penyimpanan perangkat (`localStorage`).
+3. Hasil build 32-bit tersedia di folder `windows\release\`:
+   - `Quantum-Analyzer-QRMA999-Setup-Win7-32bit.exe` (installer)
+   - `Quantum-Analyzer-QRMA999-Portable-Win7-32bit.exe` (portabel tanpa instal)
