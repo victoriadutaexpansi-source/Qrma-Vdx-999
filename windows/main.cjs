@@ -171,6 +171,12 @@ ipcMain.handle('window:isFullscreen', () => {
   return mainWindow ? mainWindow.isFullScreen() : false;
 });
 
+ipcMain.handle('window:print', () => {
+  if (!mainWindow) return false;
+  mainWindow.webContents.print({ silent: false, printBackground: true });
+  return true;
+});
+
 app.commandLine.appendSwitch('enable-web-bluetooth');
 app.commandLine.appendSwitch('enable-features', 'WebBluetooth');
 

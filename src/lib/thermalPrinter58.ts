@@ -52,21 +52,13 @@ function wrapText(text: string, width = LINE_WIDTH): string[] {
   return lines;
 }
 
-export function buildReceipt58mm(patient: PatientData, scores: number[], _overall?: number): Uint8Array {
-  const encoder = new TextEncoder();
-  const chunks: number[] = [];
+export interface ReceiptLine {
+  text: string;
+  align: 'left' | 'center';
+  bold?: boolean;
+}
 
-  const pushBytes = (...bytes: number[]) => chunks.push(...bytes);
-  const pushLine = (line = '') => {
-    const encoded = encoder.encode(`${sanitizeAscii(line)}\n`);
-    for (const b of encoded) chunks.push(b);
-  };
-  const rule = () => pushLine('-'.repeat(LINE_WIDTH));
-
-  const init = () => pushBytes(0x1b, 0x40);
-  const align = (mode: 0 | 1 | 2) => pushBytes(0x1b, 0x61, mode); // 0 left, 1 center, 2 right
-  const bold = (on: boolean) => pushBytes(0x1b, 0x45, on ? 1 : 0);
-
+export function buildReceipt58mmLines(patient: PatientData, scores: number[]): ReceiptLine[] {
   const dateStr = new Date().toLocaleString('id-ID', {
     day: '2-digit',
     month: '2-digit',
@@ -80,41 +72,75 @@ export function buildReceipt58mm(patient: PatientData, scores: number[], _overal
   const digestionScore = Math.round(((scores[6] ?? 0) + (scores[9] ?? 0)) / 2);
   const jointScore = Math.round(scores[11] ?? 0);
   const circulationScore = Math.round(((scores[2] ?? 0) + (scores[0] ?? 0)) / 2);
+  const sep = '-'.repeat(LINE_WIDTH);
+
+  const lines: ReceiptLine[] = [
+    { text: 'PT. Victoria Duta Expansi', align: 'center', bold: true },
+    { text: 'Metode Pemeriksaan:', align: 'center' },
+    { text: 'Quantum Analyzer', align: 'center' },
+    { text: sanitizeAscii(dateStr), align: 'center' },
+    { text: sep, align: 'left' },
+  ];
+
+  for (const line of wrapText(`Nama: ${patient.name}`)) lines.push({ text: line, align: 'left' });
+  lines.push({ text: sanitizeAscii(`Usia: ${patient.age} tahun`), align: 'left' });
+  lines.push({
+    text: sanitizeAscii(`Jenis Kelamin: ${patient.jk === 'L' ? 'Laki-laki' : 'Perempuan'}`),
+    align: 'left',
+  });
+  lines.push({ text: sanitizeAscii(`Tinggi/Berat: ${patient.h} cm / ${patient.w} kg`), align: 'left' });
+  for (const line of wrapText(`Keluhan: ${patient.kel.trim() || '-'}`)) {
+    lines.push({ text: line, align: 'left' });
+  }
+  lines.push({ text: sep, align: 'left' });
+
+  lines.push({ text: padRow('Tekanan Darah', `${patient.sys}/${patient.dia} mmHg`), align: 'left' });
+  lines.push({ text: padRow('Gula Darah', `${patient.sug} mg/dL`), align: 'left' });
+  lines.push({ text: padRow('Asam Urat', `${patient.au} mg/dL`), align: 'left' });
+  lines.push({ text: padRow('Kolesterol', `${patient.chol} mg/dL`), align: 'left' });
+  lines.push({ text: sep, align: 'left' });
+
+  lines.push({
+    text: padRow('Pencernaan', `${digestionScore} ${STATUS_LABELS[getStatus(digestionScore)]}`),
+    align: 'left',
+  });
+  lines.push({
+    text: padRow('Sendi dan Tulang', `${jointScore} ${STATUS_LABELS[getStatus(jointScore)]}`),
+    align: 'left',
+  });
+  lines.push({
+    text: padRow('Peredaran Darah', `${circulationScore} ${STATUS_LABELS[getStatus(circulationScore)]}`),
+    align: 'left',
+  });
+  lines.push({ text: sep, align: 'left' });
+
+  lines.push({ text: 'Operator/Pemeriksa:', align: 'center' });
+  lines.push({ text: 'A. Istiawan', align: 'center', bold: true });
+  return lines;
+}
+
+export function buildReceipt58mm(patient: PatientData, scores: number[], _overall?: number): Uint8Array {
+  const encoder = new TextEncoder();
+  const chunks: number[] = [];
+
+  const pushBytes = (...bytes: number[]) => chunks.push(...bytes);
+  const pushLine = (line = '') => {
+    const encoded = encoder.encode(`${sanitizeAscii(line)}\n`);
+    for (const b of encoded) chunks.push(b);
+  };
+
+  const init = () => pushBytes(0x1b, 0x40);
+  const align = (mode: 0 | 1 | 2) => pushBytes(0x1b, 0x61, mode); // 0 left, 1 center, 2 right
+  const bold = (on: boolean) => pushBytes(0x1b, 0x45, on ? 1 : 0);
 
   init();
-  align(1);
-  bold(true);
-  pushLine('PT. Victoria Duta Expansi');
+  for (const row of buildReceipt58mmLines(patient, scores)) {
+    align(row.align === 'center' ? 1 : 0);
+    bold(Boolean(row.bold));
+    pushLine(row.text);
+  }
   bold(false);
-  pushLine('Metode Pemeriksaan:');
-  pushLine('Quantum Analyzer');
-  pushLine(dateStr);
-  rule();
-
-  align(0);
-  for (const line of wrapText(`Nama: ${patient.name}`)) pushLine(line);
-  pushLine(`Usia: ${patient.age} tahun`);
-  pushLine(`Jenis Kelamin: ${patient.jk === 'L' ? 'Laki-laki' : 'Perempuan'}`);
-  pushLine(`Tinggi/Berat: ${patient.h} cm / ${patient.w} kg`);
-  for (const line of wrapText(`Keluhan: ${patient.kel.trim() || '-'}`)) pushLine(line);
-  rule();
-
-  pushLine(padRow('Tekanan Darah', `${patient.sys}/${patient.dia} mmHg`));
-  pushLine(padRow('Gula Darah', `${patient.sug} mg/dL`));
-  pushLine(padRow('Asam Urat', `${patient.au} mg/dL`));
-  pushLine(padRow('Kolesterol', `${patient.chol} mg/dL`));
-  rule();
-
-  pushLine(padRow('Pencernaan', `${digestionScore} ${STATUS_LABELS[getStatus(digestionScore)]}`));
-  pushLine(padRow('Sendi dan Tulang', `${jointScore} ${STATUS_LABELS[getStatus(jointScore)]}`));
-  pushLine(padRow('Peredaran Darah', `${circulationScore} ${STATUS_LABELS[getStatus(circulationScore)]}`));
-  rule();
-
   align(1);
-  pushLine('Operator/Pemeriksa:');
-  bold(true);
-  pushLine('A. Istiawan');
-  bold(false);
   pushLine('');
   pushLine('');
   pushLine('');

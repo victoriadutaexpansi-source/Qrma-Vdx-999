@@ -49,20 +49,119 @@
 }
 
 .scan-beam {
-  animation: scan-vertical 2.4s ease-in-out infinite alternate;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.15), #67e8f9 25%, #e0f2fe 50%, #67e8f9 75%, rgba(34, 211, 238, 0.15));
+  box-shadow: 0 0 14px 3px rgba(34, 211, 238, 0.7), 0 0 32px 6px rgba(56, 189, 248, 0.35);
+  animation: scan-vertical 2.6s ease-in-out infinite alternate;
+}
+
+.scan-beam::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 54px;
+  background: linear-gradient(to top, rgba(34, 211, 238, 0.28), rgba(14, 165, 233, 0.06) 55%, rgba(14, 165, 233, 0));
+  pointer-events: none;
+}
+
+.scan-beam-fast {
+  animation-duration: 1.9s;
 }
 
 @keyframes scan-vertical {
+  0% {
+    top: 2%;
+  }
+  100% {
+    top: 97%;
+  }
+}
+
+.scan-ring-spin {
+  animation: scan-spin 9s linear infinite;
+}
+
+.scan-ring-spin-rev {
+  animation: scan-spin 14s linear infinite reverse;
+}
+
+@keyframes scan-spin {
   from {
-    transform: translateY(4%);
+    transform: rotate(0deg);
   }
   to {
-    transform: translateY(92%);
+    transform: rotate(360deg);
   }
+}
+
+.scan-img-active {
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.38));
+  animation: scan-glow 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes scan-glow {
+  from {
+    filter: brightness(0.95) drop-shadow(0 0 8px rgba(34, 211, 238, 0.24));
+  }
+  to {
+    filter: brightness(1.16) drop-shadow(0 0 18px rgba(56, 189, 248, 0.56));
+  }
+}
+
+.scan-target-ping {
+  animation: scan-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes scan-ping {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.scan-med-flash {
+  animation: scan-med-in 0.38s ease-out both;
+}
+
+@keyframes scan-med-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scan-data-line {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(56, 189, 248, 0.05) 0px,
+    rgba(56, 189, 248, 0.05) 1px,
+    transparent 1px,
+    transparent 4px
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scan-beam,
+  .scan-ring-spin,
+  .scan-ring-spin-rev,
+  .scan-img-active,
+  .scan-target-ping,
+  .scan-med-flash,
   .intro-svg,
   .intro-core,
   .intro-title,

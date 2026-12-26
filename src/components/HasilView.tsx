@@ -32,9 +32,11 @@ import {
 } from '../lib/healthModel';
 import {
   buildReceipt58mm,
+  buildReceipt58mmLines,
   isWebBluetoothSupported,
   printReceiptBluetooth58mm,
 } from '../lib/thermalPrinter58';
+import { saveReceipt58mmPdf, saveReportPdfA4 } from '../lib/pdfReport';
 import { OrganThumb } from './OrganThumb';
 
 interface HasilViewProps {
@@ -74,6 +76,7 @@ export function HasilView({
   const [selectedOrganKey, setSelectedOrganKey] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
   const [downloadMenuOpen, setDownloadMenuOpen] = useState(false);
+  const [receiptPreviewOpen, setReceiptPreviewOpen] = useState(false);
   const [printState, setPrintState] = useState<{
     status: 'idle' | 'printing' | 'done' | 'error';
     message: string;
@@ -232,25 +235,107 @@ export function HasilView({
       return;
     }
 
+    if (!isWebBluetoothSupported()) {
+      setReceiptPreviewOpen(true);
+      setPrintState({
+        status: 'done',
+        message: 'Pratinjau struk 58mm siap dicetak atau diunduh ke PDF.',
+      });
+      return;
+    }
+
     setPrintState({ status: 'printing', message: 'Menghubungkan ke printer Bluetooth 58mm...' });
     try {
       const bytes = buildReceipt58mm(patient, scores, overall);
       const { printerName } = await printReceiptBluetooth58mm(bytes);
       setPrintState({ status: 'done', message: `Terkirim ke ${printerName} (58mm).` });
     } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.name === 'NotFoundError'
-            ? 'Pemilihan printer Bluetooth dibatalkan.'
-            : err.message
-          : 'Gagal terhubung ke printer Bluetooth 58mm.';
+      const cancelled = err instanceof Error && err.name === 'NotFoundError';
+      const msg = cancelled
+        ? 'Pemilihan printer Bluetooth dibatalkan. Anda tetap bisa mencetak lewat pratinjau struk 58mm.'
+        : err instanceof Error
+        ? err.message
+        : 'Gagal terhubung ke printer Bluetooth 58mm.';
       setPrintState({ status: 'error', message: msg });
+      setReceiptPreviewOpen(true);
     }
   }
 
   function handleSavePdf() {
     setDownloadMenuOpen(false);
-    window.print();
+    if (!complete) {
+      setPrintState({
+        status: 'error',
+        message: 'Lengkapi seluruh angka pemeriksaan sebelum menyimpan laporan PDF.',
+      });
+      return;
+    }
+    try {
+      const filename = saveReportPdfA4(patient, scores, overall);
+      setPrintState({ status: 'done', message: `PDF berhasil disimpan: ${filename}` });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Gagal membuat file PDF.';
+      setPrintState({ status: 'error', message: msg });
+    }
+  }
+
+  function handleSaveReceipt58Pdf() {
+    try {
+      const filename = saveReceipt58mmPdf(patient, scores);
+      setPrintState({ status: 'done', message: `Struk 58mm tersimpan: ${filename}` });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Gagal membuat PDF struk 58mm.';
+      setPrintState({ status: 'error', message: msg });
+    }
+  }
+
+  function handlePrintReceiptDialog() {
+    const lines = buildReceipt58mmLines(patient, scores);
+    const frame = document.createElement('iframe');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.position = 'fixed';
+    frame.style.right = '0';
+    frame.style.bottom = '0';
+    frame.style.width = '0';
+    frame.style.height = '0';
+    frame.style.border = '0';
+    document.body.appendChild(frame);
+
+    const fdoc = frame.contentDocument || frame.contentWindow?.document;
+    if (!fdoc || !frame.contentWindow) {
+      frame.remove();
+      window.print();
+      return;
+    }
+
+    const head = fdoc.head;
+    const style = fdoc.createElement('style');
+    style.textContent =
+      '@page { size: 58mm auto; margin: 2mm; }' +
+      'body { font-family: "Courier New", monospace; font-size: 9.5px; line-height: 1.35; color: #000; margin: 0; padding: 2mm; width: 54mm; }' +
+      '.line { white-space: pre; }' +
+      '.center { text-align: center; }' +
+      '.bold { font-weight: bold; }';
+    head.appendChild(style);
+
+    const body = fdoc.body;
+    body.replaceChildren();
+    for (const row of lines) {
+      const div = fdoc.createElement('div');
+      div.className = `line${row.align === 'center' ? ' center' : ''}${row.bold ? ' bold' : ''}`;
+      div.textContent = row.text;
+      body.appendChild(div);
+    }
+
+    try {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+      setPrintState({ status: 'done', message: 'Dialog cetak struk 58mm dibuka.' });
+    } catch {
+      window.print();
+    } finally {
+      window.setTimeout(() => frame.remove(), 2500);
+    }
   }
 
   const today = new Date().toLocaleDateString('id-ID', {
@@ -494,13 +579,13 @@ export function HasilView({
                 <Printer className="w-3.5 h-3.5 shrink-0" />
                 {printState.message}
               </span>
-              {printState.status === 'error' && !isWebBluetoothSupported() && (
+              {printState.status === 'error' && complete && (
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => setReceiptPreviewOpen(true)}
                   className="underline hover:text-white cursor-pointer"
                 >
-                  Cetak lewat dialog sistem
+                  Buka pratinjau struk 58mm
                 </button>
               )}
             </div>
@@ -634,6 +719,64 @@ export function HasilView({
       <p className="print-muted text-xs text-[#7892a7]">
         Info kesehatan umum, bukan pengganti diagnosis dokter.
       </p>
+
+      {/* 58mm Thermal Receipt Print Preview Modal */}
+      {receiptPreviewOpen && complete && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pratinjau Struk 58mm"
+          className="no-print fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
+        >
+          <div className="w-full max-w-sm rounded-xl bg-[#0c1a26] border border-[#1d3549] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[#1d3549]">
+              <div className="text-sm font-semibold text-[#e6f1f8]">Pratinjau Struk 58mm</div>
+              <button
+                type="button"
+                aria-label="Tutup pratinjau"
+                onClick={() => setReceiptPreviewOpen(false)}
+                className="p-1 text-[#8ba5b8] hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-4 overflow-y-auto flex justify-center bg-[#06111a]">
+              <div className="w-[260px] bg-white text-[#0f172a] rounded shadow-md px-3 py-4 font-mono text-[10.5px] leading-[1.45] select-text">
+                {buildReceipt58mmLines(patient, scores).map((row, idx) => (
+                  <div
+                    key={idx}
+                    className={`whitespace-pre ${row.align === 'center' ? 'text-center' : 'text-left'} ${
+                      row.bold ? 'font-bold' : ''
+                    }`}
+                  >
+                    {row.text}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="px-4 py-3 border-t border-[#1d3549] grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handlePrintReceiptDialog}
+                className="inline-flex items-center justify-center gap-1.5 h-9 rounded-md bg-cyan-500 hover:bg-cyan-400 text-[#041019] text-xs font-semibold cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                Cetak Struk
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveReceipt58Pdf}
+                className="inline-flex items-center justify-center gap-1.5 h-9 rounded-md border border-[#1d3549] hover:border-cyan-500/50 text-[#e6f1f8] text-xs font-medium cursor-pointer"
+              >
+                <FileDown className="w-3.5 h-3.5" />
+                PDF 58mm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

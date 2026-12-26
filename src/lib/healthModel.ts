@@ -108,7 +108,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'brain',
     name: 'Otak',
     system: 'Saraf Pusat',
-    tip: 'Tidur 7–9 jam, latih pikiran, dan kelola stres.',
+    tip: 'Tidur teratur 7–9 jam per malam, cukupi air putih, dan kelola stres harian. Perbanyak makanan kaya omega-3 (ikan, kenari) serta istirahatkan mata dari layar setiap 20–30 menit.',
     refs: ['TIK 7–15 mmHg', 'Aliran darah otak ±50 mL/100g/mnt', 'Natrium 135–145 mmol/L'],
   },
   {
@@ -116,7 +116,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'lungs',
     name: 'Paru-paru',
     system: 'Pernapasan',
-    tip: 'Hindari asap rokok dan polusi, latih napas dalam.',
+    tip: 'Hindari asap rokok, debu, dan polusi udara; gunakan masker saat di area berasap. Latih pernapasan dalam setiap pagi dan lakukan aktivitas aerobik ringan agar kapasitas paru tetap optimal.',
     refs: ['Frekuensi napas 12–20 x/mnt', 'PaO2 75–100 mmHg', 'PaCO2 35–45 mmHg', 'FEV1/FVC ≥ 0,70'],
   },
   {
@@ -124,7 +124,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'heart',
     name: 'Jantung',
     system: 'Kardiovaskular',
-    tip: 'Kurangi garam dan lemak jenuh, berhenti merokok, bergerak rutin.',
+    tip: 'Batasi garam (< 1 sendok teh/hari), gorengan, dan lemak jenuh; hentikan merokok. Lakukan jalan cepat atau olahraga ringan 30 menit per hari minimal 5 kali seminggu serta pantau tekanan darah rutin.',
     refs: ['Nadi 60–100 bpm', 'Fraksi ejeksi 50–70%', 'Troponin I < 0,04 ng/mL', 'LDL optimal < 100 mg/dL'],
   },
   {
@@ -132,7 +132,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'liver',
     name: 'Hati',
     system: 'Hepatobilier',
-    tip: 'Batasi alkohol dan gorengan, hindari obat/jamu tanpa anjuran.',
+    tip: 'Hindari alkohol, kurangi makanan berlemak/gorengan serta minuman tinggi gula. Jangan mengonsumsi obat atau jamu berlebihan tanpa anjuran dokter, dan cukupi tidur serta sayuran hijau.',
     refs: ['SGOT 10–40 U/L', 'SGPT 7–56 U/L', 'Bilirubin 0,1–1,2 mg/dL', 'Albumin 3,5–5,0 g/dL'],
   },
   {
@@ -140,7 +140,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'gallbladder',
     name: 'Kantung empedu',
     system: 'Bilier',
-    tip: 'Makan teratur, perbanyak serat, batasi makanan berlemak.',
+    tip: 'Biasakan makan teratur jangan melewatkan sarapan, perbanyak serat dari sayur dan buah, serta batasi santan, gorengan, dan lemak hewani. Jaga berat badan stabil dan cukupi minum air putih.',
     refs: ['Dinding empedu < 3 mm', 'ALP 44–147 U/L', 'GGT 8–61 U/L', 'Bilirubin direk ≤ 0,3 mg/dL'],
   },
   {
@@ -148,7 +148,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'spleen',
     name: 'Limpa',
     system: 'Imun & Limfatik',
-    tip: 'Makan bergizi seimbang dan cukup istirahat.',
+    tip: 'Jaga daya tahan tubuh dengan makan bergizi seimbang (protein, sayur, buah kaya vitamin C), tidur cukup, dan kelola kelelahan. Kurangi konsumsi makanan ultra-proses dan minuman manis berlebih.',
     refs: ['Panjang limpa ≤ 12 cm', 'Trombosit 150–450 ribu/µL', 'Leukosit 4–11 ribu/µL', 'Hb 12–17,5 g/dL'],
   },
   {
@@ -156,7 +156,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'stomach',
     name: 'Lambung',
     system: 'Pencernaan Atas',
-    tip: 'Makan teratur dan perlahan, batasi pemicu keluhan.',
+    tip: 'Makan teratur porsi kecil namun sering, kunyah makanan perlahan, dan beri jeda 2–3 jam sebelum tidur setelah makan. Hindari makanan terlalu pedas, asam, kopi saat perut kosong, dan stres berlebih.',
     refs: ['pH lambung 1,5–3,5', 'Gastrin puasa < 100 pg/mL', 'Pengosongan 2–4 jam'],
   },
   {
@@ -164,7 +164,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'pancreas',
     name: 'Pankreas',
     system: 'Metabolik',
-    tip: 'Batasi gula dan tepung olahan, jaga berat badan ideal.',
+    tip: 'Batasi gula pasir, minuman manis kemasan, dan tepung olahan; pilih karbohidrat kompleks berserat tinggi (oat, beras merah, sayuran). Aktif bergerak setelah makan dan jaga berat badan ideal.',
     refs: ['Amilase 30–110 U/L', 'Lipase 10–140 U/L', 'GDP 70–99 mg/dL', 'HbA1c < 5,7%'],
   },
   {
@@ -172,7 +172,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'kidneys',
     name: 'Ginjal',
     system: 'Urinaria Atas',
-    tip: 'Minum secukupnya dan batasi garam sesuai kondisi tubuh.',
+    tip: 'Minum air putih secukupnya (umumnya 6–8 gelas/hari sesuai anjuran kondisi tubuh), batasi garam serta makanan instan berpengawet. Hindari penggunaan obat pereda nyeri jangka panjang tanpa pengawasan dokter.',
     refs: ['Kreatinin 0,6–1,3 mg/dL', 'Ureum 15–40 mg/dL', 'eGFR ≥ 90', 'Kalium 3,5–5,0 mmol/L'],
   },
   {
@@ -180,7 +180,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'intestines',
     name: 'Usus',
     system: 'Pencernaan Bawah',
-    tip: 'Perbanyak sayur, buah, dan cairan yang cukup.',
+    tip: 'Perbanyak sayur, buah segar, biji-bijian, dan cairan agar buang air besar lancar. Tambahkan makanan sumber probiotik (seperti yogurt atau tempe) serta batasi gorengan dan daging olahan.',
     refs: ['CRP < 5 mg/L', 'Kalprotektin < 50 µg/g', 'BAB 3x/minggu–3x/hari'],
   },
   {
@@ -188,7 +188,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'bladder',
     name: 'Kandung kemih',
     system: 'Urinaria Bawah',
-    tip: 'Cukup minum dan jangan sering menahan buang air kecil.',
+    tip: 'Cukupi minum air putih sepanjang hari dan biasakan tidak menahan buang air kecil terlalu lama. Kurangi minuman berkafein atau beralkohol berlebih serta jaga kebersihan area kewanitaan/pribadi.',
     refs: ['Kapasitas 400–600 mL', 'pH urin 4,5–8', 'BJ urin 1,005–1,030', 'Residu urin < 50 mL'],
   },
   {
@@ -196,7 +196,7 @@ export const ORGANS_SCAN_ORDER: OrganDef[] = [
     key: 'joints',
     name: 'Sendi & tulang',
     system: 'Muskuloskeletal',
-    tip: 'Jaga berat badan, bergerak teratur, cukupi kalsium dan vitamin D.',
+    tip: 'Jaga berat badan ideal untuk mengurangi beban sendi, lakukan peregangan dan jalan santai rutin. Cukupi asupan kalsium, vitamin D (sinar matahari pagi), serta batasi makanan tinggi purin bila asam urat tinggi.',
     refs: ['Kalsium 8,5–10,5 mg/dL', 'Asam urat ≤ 7 mg/dL', 'Vitamin D 30–100 ng/mL', 'T-score ≥ -1'],
   },
 ];
@@ -548,32 +548,50 @@ export function generateRandomScanFromPatient(p: PatientData): PatientData {
     au,
   };
 
-  // Age-related natural wear probability for specific organs
+  // Weighted organ risk pool based on age, BMI, and name hash
   const ageWearOrgans = new Set<number>();
-  if (age >= 45 && rng() > 0.35) ageWearOrgans.add(11); // Sendi & tulang
-  if (age >= 50 && rng() > 0.4) ageWearOrgans.add(2); // Jantung
-  if (age >= 55 && rng() > 0.45) ageWearOrgans.add(8); // Ginjal
-  if (age >= 55 && rng() > 0.5) ageWearOrgans.add(7); // Pankreas
-  if (age >= 60 && rng() > 0.45) ageWearOrgans.add(10); // Kandung kemih
-  if (age >= 65 && rng() > 0.5) ageWearOrgans.add(0); // Otak
+  if (age >= 40 && rng() > 0.25) ageWearOrgans.add(11); // Sendi & tulang
+  if (age >= 45 && rng() > 0.3) ageWearOrgans.add(2); // Jantung
+  if (age >= 48 && rng() > 0.35) ageWearOrgans.add(7); // Pankreas
+  if (age >= 50 && rng() > 0.35) ageWearOrgans.add(8); // Ginjal
+  if (age >= 55 && rng() > 0.4) ageWearOrgans.add(10); // Kandung kemih
+  if (age >= 58 && rng() > 0.4) ageWearOrgans.add(0); // Otak
 
-  // BMI-related affected organs
   const bmiOrgans = new Set<number>();
-  if (bmiExcess >= 4) {
+  if (bmiExcess >= 1) {
     bmiOrgans.add(3); // Hati
     bmiOrgans.add(4); // Kantung empedu
     bmiOrgans.add(11); // Sendi & tulang
+    if (bmiExcess >= 4) {
+      bmiOrgans.add(2); // Jantung
+      bmiOrgans.add(7); // Pankreas
+    }
   }
-  if (bmiUnder >= 1.5) {
+  if (bmiUnder >= 1) {
     bmiOrgans.add(5); // Limpa
     bmiOrgans.add(6); // Lambung
+    bmiOrgans.add(9); // Usus
   }
+
+  // Deterministic-influenced organic weighting for remaining organs (never leaves report all-Optimal)
+  const riskWeights = Array.from({ length: 12 }, (_, idx) => {
+    let w = rng() * 1.4;
+    if (ageWearOrgans.has(idx)) w += 1.1;
+    if (bmiOrgans.has(idx)) w += 1.05;
+    if (kelText && primarySet.has(idx)) w += 10;
+    if (kelText && secondarySet.has(idx)) w += 5;
+    // Slight realistic organ susceptibility from age
+    if (idx === 6 && isYoungAdult) w += 0.35; // Lambung (pola makan/stres)
+    if (idx === 0 && isAdult) w += 0.3; // Otak (stres/tidur)
+    if (idx === 1 && rng() > 0.5) w += 0.3; // Paru-paru (polusi)
+    return { idx, w };
+  });
 
   const baseScores = calculateScores(draft);
   const organScores = baseScores.map((base, idx) => {
     // 1. Primary complaint organs clearly land in Perhatian (< 60)
     if (primarySet.has(idx)) {
-      const severity = age >= 55 ? randRange(36, 52) : randRange(44, 58);
+      const severity = age >= 55 ? randRange(36, 52) : randRange(42, 57);
       return Math.round(clampNum(severity, 34, 58));
     }
 
@@ -582,37 +600,142 @@ export function generateRandomScanFromPatient(p: PatientData): PatientData {
       return Math.round(clampNum(Math.min(base, randRange(61, 76)), 60, 77));
     }
 
-    // 3. Age wear & BMI effect pull gently toward Sedang (or Perhatian if senior with heavy risk)
+    // 3. Age, BMI, and natural variance
     let score = base;
     if (isYouth) {
-      score = Math.max(score, randRange(84, 97));
+      score = score + randSmooth(-10, 6);
     } else if (isYoungAdult) {
-      score = score + randSmooth(-6, 6);
+      score = score + randSmooth(-16, 5);
     } else if (isAdult) {
-      score = score + randSmooth(-10, 4);
+      score = score + randSmooth(-20, 4);
     } else if (isMiddleAge) {
-      score = score + randSmooth(-14, 2);
+      score = score + randSmooth(-24, 2);
     } else {
-      score = score + randSmooth(-18, -1);
+      score = score + randSmooth(-28, 0);
     }
 
     if (ageWearOrgans.has(idx)) {
-      score -= age >= 65 ? randRange(12, 22) : randRange(7, 15);
+      score -= age >= 60 ? randRange(12, 24) : randRange(7, 16);
     }
     if (bmiOrgans.has(idx)) {
-      score -= randRange(6, 14);
+      score -= randRange(7, 16);
     }
 
-    // Keep non-complaint healthy organs mostly Optimal for younger patients
-    if (!kelText && isYouth && score < 80 && rng() > 0.25) {
-      score = randRange(82, 96);
-    }
-
-    return Math.round(clampNum(score, 38, 98));
+    return Math.round(clampNum(score, 38, 97));
   });
+
+  // Guarantee a realistic mixed distribution (Optimal + Sedang + Perhatian) — never all Optimal
+  const targetPerhatian = isYouth
+    ? 1
+    : isYoungAdult
+    ? 1 + (rng() > 0.45 ? 1 : 0)
+    : isAdult
+    ? 2 + (rng() > 0.5 ? 1 : 0)
+    : isMiddleAge
+    ? 2 + (rng() > 0.35 ? 1 : 0) + (bmiExcess >= 4 ? 1 : 0)
+    : 3 + (rng() > 0.4 ? 1 : 0);
+
+  const targetSedang = isYouth
+    ? 2 + (rng() > 0.5 ? 1 : 0)
+    : isYoungAdult
+    ? 3 + (rng() > 0.5 ? 1 : 0)
+    : 3 + (rng() > 0.35 ? 1 : 0) + (rng() > 0.7 ? 1 : 0);
+
+  const minOptimal = isYouth ? 5 : isYoungAdult ? 4 : isAdult ? 3 : 2;
+
+  const adjustable = riskWeights
+    .filter((item) => !primarySet.has(item.idx) && !secondarySet.has(item.idx))
+    .sort((a, b) => b.w - a.w);
+
+  const countStatus = (lvl: StatusLevel) => organScores.filter((s) => getStatus(s) === lvl).length;
+
+  // Step A: Ensure enough Perhatian (< 60)
+  for (const item of adjustable) {
+    if (countStatus(2) >= Math.min(targetPerhatian, 5)) break;
+    if (getStatus(organScores[item.idx]) !== 2) {
+      const floor = age >= 55 ? 38 : 44;
+      organScores[item.idx] = Math.round(randRange(floor, 58));
+    }
+  }
+
+  // Step B: Ensure enough Sedang (60–79)
+  for (const item of adjustable) {
+    if (countStatus(1) >= targetSedang) break;
+    if (getStatus(organScores[item.idx]) === 0) {
+      organScores[item.idx] = Math.round(randRange(62, 78));
+    }
+  }
+
+  // Step C: Ensure there are still healthy Optimal (>= 80) organs so results remain balanced
+  const lowestRiskOrder = [...adjustable].reverse();
+  for (const item of lowestRiskOrder) {
+    if (countStatus(0) >= minOptimal) break;
+    if (getStatus(organScores[item.idx]) !== 0) {
+      // Prefer promoting Sedang before Perhatian
+      if (getStatus(organScores[item.idx]) === 1) {
+        organScores[item.idx] = Math.round(randRange(81, 95));
+      }
+    }
+  }
+  for (const item of lowestRiskOrder) {
+    if (countStatus(0) >= minOptimal) break;
+    if (getStatus(organScores[item.idx]) === 2 && countStatus(2) > 1) {
+      organScores[item.idx] = Math.round(randRange(81, 92));
+    }
+  }
+
+  // Final safety: if somehow any of the 3 buckets is still empty (e.g., extreme complaints), balance 1 slot
+  if (countStatus(2) === 0) {
+    const pick = adjustable[0]?.idx ?? 11;
+    organScores[pick] = Math.round(randRange(44, 57));
+  }
+  if (countStatus(1) === 0) {
+    const pick = adjustable.find((x) => getStatus(organScores[x.idx]) === 0)?.idx ?? 6;
+    organScores[pick] = Math.round(randRange(63, 77));
+  }
+  if (countStatus(0) === 0) {
+    const pick = lowestRiskOrder.find((x) => getStatus(organScores[x.idx]) === 1)?.idx ?? 1;
+    organScores[pick] = Math.round(randRange(82, 94));
+  }
+
+  // Align displayed vitals softly when cardiovascular / metabolic organs land in Perhatian
+  let outSys = draft.sys as number;
+  let outDia = draft.dia as number;
+  let outSug = draft.sug as number;
+  let outChol = draft.chol as number;
+  let outAu = draft.au as number;
+  let outSpo = draft.spo as number;
+  let outHr = draft.hr as number;
+
+  if (getStatus(organScores[2]) === 2 && outSys < 130) {
+    outSys = Math.round(clampNum(randRange(132, 152), FIELD_BOUNDS.sys.min, FIELD_BOUNDS.sys.max));
+    outDia = Math.round(clampNum(Math.min(randRange(84, 96), outSys - 34), FIELD_BOUNDS.dia.min, FIELD_BOUNDS.dia.max));
+  }
+  if (getStatus(organScores[7]) === 2 && outSug < 118) {
+    outSug = Math.round(clampNum(randRange(122, 168), FIELD_BOUNDS.sug.min, FIELD_BOUNDS.sug.max));
+  }
+  if (getStatus(organScores[3]) === 2 && outChol < 200) {
+    outChol = Math.round(clampNum(randRange(206, 248), FIELD_BOUNDS.chol.min, FIELD_BOUNDS.chol.max));
+  }
+  if (getStatus(organScores[11]) === 2 && outAu < (male ? 7.0 : 6.0)) {
+    outAu = Number(clampNum(randRange(male ? 7.2 : 6.2, male ? 8.9 : 7.8), FIELD_BOUNDS.au.min, FIELD_BOUNDS.au.max).toFixed(1));
+  }
+  if (getStatus(organScores[1]) === 2 && outSpo > 96) {
+    outSpo = Math.round(randRange(93, 95));
+  }
+  if (getStatus(organScores[2]) === 2 && outHr < 88 && rng() > 0.4) {
+    outHr = Math.round(randRange(92, 108));
+  }
 
   return {
     ...draft,
+    sys: outSys,
+    dia: outDia,
+    hr: outHr,
+    spo: outSpo,
+    sug: outSug,
+    chol: outChol,
+    au: outAu,
     organScores,
   };
 }
@@ -622,6 +745,21 @@ export interface AdviceItem {
   urgent?: boolean;
 }
 
+const ORGAN_ATTENTION_TIPS: Record<string, string> = {
+  brain: 'Perhatian Otak: Bila sering pusing, sulit fokus, atau kurang tidur, segera atur jam tidur 7–9 jam, kurangi stres/kafein sore, cukupi air putih, dan konsultasikan ke dokter bila keluhan menetap.',
+  lungs: 'Perhatian Paru-paru: Hindari paparan asap rokok dan debu, lakukan latihan napas dalam 10 menit sehari, serta segera periksakan diri bila batuk berkepanjangan atau napas terasa pendek.',
+  heart: 'Perhatian Jantung: Kurangi garam, makanan berlemak, dan rokok; istirahat cukup serta pantau tekanan darah dan nadi secara rutin. Segera periksa ke dokter bila muncul nyeri dada atau jantung berdebar.',
+  liver: 'Perhatian Hati: Hentikan alkohol, batasi gorengan dan gula tinggi, hindari obat/suplemen tanpa anjuran medis, serta pertimbangkan pemeriksaan fungsi hati (SGOT/SGPT).',
+  gallbladder: 'Perhatian Kantung Empedu: Hindari santan kental dan makanan berminyak berat, makan lebih teratur porsi sedang, perbanyak serat, dan konsultasikan ke dokter bila sering nyeri perut kanan atas.',
+  spleen: 'Perhatian Limpa: Perkuat daya tahan tubuh dengan istirahat cukup, nutrisi tinggi protein & zat besi, sayuran hijau, serta kurangi kelelahan fisik berlebih.',
+  stomach: 'Perhatian Lambung: Makan porsi kecil tapi teratur, hindari pedas, asam, gorengan, dan kopi saat perut kosong. Jangan langsung berbaring setelah makan dan periksakan bila perih atau mual berulang.',
+  pancreas: 'Perhatian Pankreas: Ketatkan pembatasan gula, minuman manis, dan tepung olahan; perbanyak jalan kaki ringan setelah makan dan pertimbangkan cek gula darah puasa atau HbA1c.',
+  kidneys: 'Perhatian Ginjal: Perhatikan kecukupan minum air putih, kurangi garam dan makanan instan/berpengawet, hindari obat anti nyeri sembarangan, serta cek kreatinin/urin bila perlu.',
+  intestines: 'Perhatian Usus: Tingkatkan asupan serat (sayur, buah utuh, oat), cukupi air putih, batasi makanan pedas/berminyak/olahan, dan periksakan ke dokter bila sering kembung atau gangguan BAB.',
+  bladder: 'Perhatian Kandung Kemih: Jangan menahan buang air kecil, cukupi cairan sepanjang hari, kurangi kafein dan minuman bersoda, serta periksa bila muncul nyeri atau sering berkemih.',
+  joints: 'Perhatian Sendi & Tulang: Kurangi beban berlebih pada sendi, lakukan peregangan ringan, cukupi kalsium dan vitamin D, serta batasi makanan tinggi purin (jeroan, seafood, melinjo) bila sendi sering nyeri.',
+};
+
 export function calculateRecommendations(p: PatientData): AdviceItem[] {
   const s = Number(p.sys);
   const d = Number(p.dia);
@@ -630,28 +768,108 @@ export function calculateRecommendations(p: PatientData): AdviceItem[] {
   const g = Number(p.sug);
   const c = Number(p.chol);
   const u = Number(p.au);
+  const male = p.jk === 'L';
   const b = calculateBmi(p);
   const list: AdviceItem[] = [];
 
+  // Urgent safety warning
   if (s >= 180 || d >= 110 || o < 92 || g < 70 || g >= 300) {
     list.push({
       urgent: true,
       text: 'Ada angka yang perlu segera diperiksa. Hubungi dokter atau IGD hari ini, terutama bila disertai nyeri dada, sesak, pusing berat, atau lemas.',
     });
   }
-  if (s >= 120 || d >= 80) list.push({ text: 'Tekanan darah di atas acuan: kurangi garam, olahraga teratur, ukur ulang setelah istirahat 5 menit.' });
-  if (s < 90 || d < 60) list.push({ text: 'Tekanan darah rendah: cukupi minum dan periksakan bila sering pusing.' });
-  if (g >= 100) list.push({ text: 'Gula darah di atas acuan puasa: batasi minuman manis dan cek GDP atau HbA1c di laboratorium.' });
-  if (c >= 200) list.push({ text: 'Kolesterol tinggi: kurangi gorengan dan lemak jenuh, perbanyak serat, cek profil lipid.' });
-  if (u > 6) list.push({ text: 'Asam urat perlu dipantau: batasi jeroan dan minuman manis, cukup minum air.' });
-  if (b >= 25) list.push({ text: 'IMT di atas normal: atur porsi makan dan aktif minimal 150 menit per minggu.' });
-  if (b < 18.5) list.push({ text: 'IMT di bawah normal: konsultasikan pola makan ke ahli gizi.' });
-  if (o >= 92 && o < 95) list.push({ text: 'SpO2 agak rendah: ukur ulang dan periksakan bila tetap rendah atau sesak.' });
-  if (hr > 100 || hr < 50) list.push({ text: 'Nadi di luar kisaran umum: ukur ulang saat tenang dan periksakan ke dokter.' });
-  if (!list.length) {
-    list.push({ text: 'Angka dalam rentang acuan. Pertahankan makan seimbang, olahraga teratur, dan tidur cukup.' });
+
+  // Tekanan Darah (Tensi)
+  if (s >= 140 || d >= 90) {
+    list.push({
+      text: `Tensi tinggi (${s}/${d} mmHg): batasi garam (< 1 sdt/hari), hindari makanan instan/asin/kaleng, kelola stres, rutin jalan santai 30 menit/hari, dan pantau tensi pagi & sore sebelum berkonsultasi ke dokter.`,
+    });
+  } else if (s >= 120 || d >= 80) {
+    list.push({
+      text: `Tensi di atas acuan (${s}/${d} mmHg): kurangi natrium dan kopi berlebih, perbanyak buah/sayur kaya kalium (pisang, bayam, alpukat), tidur 7–8 jam, serta ukur ulang setelah istirahat 5 menit.`,
+    });
+  } else if (s < 90 || d < 60) {
+    list.push({
+      text: `Tensi rendah (${s}/${d} mmHg): cukupi minum air 2 liter/hari, makan porsi kecil tapi teratur, hindari berdiri mendadak dari posisi tidur/duduk, dan periksakan bila sering pusing.`,
+    });
+  } else {
+    list.push({
+      text: `Tensi dalam rentang baik (${s}/${d} mmHg): pertahankan pola makan rendah garam, aktivitas fisik rutin, dan istirahat cukup.`,
+    });
   }
-  list.push({ text: 'Untuk kepastian medis, lakukan pemeriksaan di fasilitas kesehatan.' });
+
+  // Gula Darah
+  if (g >= 126) {
+    list.push({
+      text: `Gula darah tinggi (${g} mg/dL): hindari minuman manis, gula pasir, roti putih, dan porsi nasi berlebihan; pilih karbohidrat berserat (oat, beras merah, sayur). Biasakan jalan kaki 15–30 menit setelah makan dan cek GDP/HbA1c di laboratorium.`,
+    });
+  } else if (g >= 100) {
+    list.push({
+      text: `Gula darah di atas acuan puasa (${g} mg/dL): kurangi minuman kemasan dan camilan manis, perbanyak sayuran hijau serta buah utuh (bukan jus manis), lalu pantau ulang secara berkala.`,
+    });
+  } else if (g >= 70) {
+    list.push({
+      text: `Gula darah dalam batas baik (${g} mg/dL): jaga pola makan seimbang dan batasi tambahan gula harian agar tetap stabil.`,
+    });
+  }
+
+  // Kolesterol Total
+  if (c >= 240) {
+    list.push({
+      text: `Kolesterol tinggi (${c} mg/dL): hindari gorengan, santan kental, kulit ayam, lemak daging, dan makanan cepat saji. Perbanyak oat, ikan, kacang-kacangan, sayur, buah, serta cek profil lipid lengkap (LDL, HDL, trigliserida) ke dokter.`,
+    });
+  } else if (c >= 200) {
+    list.push({
+      text: `Kolesterol batas tinggi (${c} mg/dL): kurangi makanan berminyak dan kuning telur berlebih, tingkatkan asupan serat larut, olahraga rutin 150 menit/minggu, dan lakukan cek ulang 3 bulan kemudian.`,
+    });
+  } else {
+    list.push({
+      text: `Kolesterol dalam batas baik (${c} mg/dL): tetap pilih cara masak kukus, rebus, atau panggang serta konsumsi lemak sehat secukupnya.`,
+    });
+  }
+
+  // Asam Urat
+  const auHigh = male ? 7.0 : 6.0;
+  const auBorder = male ? 6.0 : 5.2;
+  if (u > auHigh) {
+    list.push({
+      text: `Asam urat tinggi (${u} mg/dL): hindari jeroan (hati, ampela, babat), sarden, kerang, udang, kaldu pekat, emping/melinjo, serta minuman manis/alkohol. Perbanyak air putih 2–2,5 liter/hari dan konsumsi buah sumber vitamin C alami.`,
+    });
+  } else if (u > auBorder) {
+    list.push({
+      text: `Asam urat perlu dipantau (${u} mg/dL): batasi lauk tinggi purin, kurangi minuman berpemanis fruktosa, jaga berat badan ideal, dan cukupi minum air putih setiap hari.`,
+    });
+  } else {
+    list.push({
+      text: `Asam urat dalam batas baik (${u} mg/dL): pertahankan hidrasi yang cukup dan batasi konsumsi jeroan maupun minuman manis.`,
+    });
+  }
+
+  // IMT, SpO2, Nadi
+  if (b >= 25) {
+    list.push({ text: `IMT di atas normal (${b.toFixed(1)}): atur porsi makan, perbanyak sayur dan protein tanpa lemak, serta aktif bergerak minimal 150 menit per minggu.` });
+  } else if (b < 18.5) {
+    list.push({ text: `IMT di bawah normal (${b.toFixed(1)}): tingkatkan asupan kalori bergizi (protein, lemak sehat, karbohidrat kompleks) dan konsultasikan ke ahli gizi.` });
+  }
+  if (o >= 92 && o < 95) {
+    list.push({ text: `SpO2 agak rendah (${o}%): istirahat, latih napas dalam, ukur ulang, dan periksakan bila tetap rendah atau disertai sesak.` });
+  }
+  if (hr > 100 || hr < 50) {
+    list.push({ text: `Nadi di luar kisaran umum (${hr} bpm): ukur ulang saat tubuh tenang, kurangi kafein/stres, dan konsultasikan ke dokter bila keluhan berulang.` });
+  }
+
+  // Tailored organ-specific recommendations for organs in Perhatian (< 60)
+  const scores = getEffectiveScores(p);
+  const perhatianOrgans = ORGANS_SCAN_ORDER.filter((oItem) => getStatus(scores[oItem.scoreIndex] ?? 0) === 2)
+    .sort((a, z) => (scores[a.scoreIndex] ?? 0) - (scores[z.scoreIndex] ?? 0));
+
+  for (const organ of perhatianOrgans.slice(0, 5)) {
+    const text = ORGAN_ATTENTION_TIPS[organ.key];
+    if (text) list.push({ text });
+  }
+
+  list.push({ text: 'Untuk kepastian medis, lakukan pemeriksaan dan konsultasi langsung di fasilitas kesehatan.' });
   return list;
 }
 

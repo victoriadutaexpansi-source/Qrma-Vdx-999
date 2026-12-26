@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+windows/node_modules/
+windows/release/

@@ -220,7 +220,7 @@ export default function App() {
             />
           )}
           {tab === 'analisis' && (
-            <LandscapeStage baseWidth={1300} baseHeight={520}>
+            <LandscapeStage baseWidth={1300} baseHeight={585}>
               <AnalisisView
                 patient={patient}
                 phase={phase}
