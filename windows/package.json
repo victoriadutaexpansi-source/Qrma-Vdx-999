@@ -1,0 +1,15 @@
+{
+  "name": "quantum-analyzer-qrma999-windows",
+  "version": "1.0.0",
+  "description": "Proyek Desktop Windows (Electron) untuk Quantum Analyzer QRMA 999",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --config electron-builder.json --win"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}

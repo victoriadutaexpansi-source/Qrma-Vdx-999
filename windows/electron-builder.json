@@ -1,0 +1,39 @@
+{
+  "appId": "com.bioscan.qrma999",
+  "productName": "Quantum Analyzer QRMA 999",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "main.cjs",
+    "preload.cjs",
+    "icon.png",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "../dist",
+      "to": "dist",
+      "filter": ["**/*"]
+    }
+  ],
+  "win": {
+    "icon": "icon.png",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "shortcutName": "Quantum Analyzer QRMA 999"
+  }
+}
