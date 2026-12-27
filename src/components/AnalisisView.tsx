@@ -780,11 +780,13 @@ export function AnalisisView({
     : 'bg-[#64748b]';
 
   const usbMessage = !hid.supported
-    ? 'USB tidak didukung di sini. Pakai Chrome atau Edge di laptop/PC atau aplikasi Windows.'
+    ? 'USB belum didukung di browser ini. Gunakan APK Android (USB OTG), Chrome/Edge di PC, atau aplikasi Windows.'
     : hid.error
     ? hid.error
     : !hid.connected
-    ? 'USB QRMA 999 belum terhubung. Hubungkan melalui layar pembuka.'
+    ? hid.transport === 'android-usb'
+      ? 'USB OTG QRMA 999 belum terhubung. Colok kabel OTG atau hubungkan melalui layar pembuka.'
+      : 'USB QRMA 999 belum terhubung. Hubungkan melalui layar pembuka.'
     : sensorReady
     ? `Sensor genggam terdeteksi (0x${(hid.sensorValue ?? 0).toString(16).padStart(2, '0')}). Siap memindai.`
     : hid.validFrame

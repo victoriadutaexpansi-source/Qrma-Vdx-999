@@ -1,0 +1,13 @@
+{
+  "appId": "com.victoriadutaexpansi.qrma999",
+  "appName": "Quantum Analyzer",
+  "webDir": "../dist",
+  "android": {
+    "backgroundColor": "#06111a",
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,71 @@
+name: Build Quantum Analyzer APK (Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34 & Build Tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Install Main Dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build Web Application
+        run: npm run build
+
+      - name: Install Capacitor Dependencies
+        working-directory: android-build
+        run: npm install --no-audit --no-fund
+
+      - name: Generate & Configure Android Project
+        working-directory: android-build
+        run: |
+          rm -rf android
+          npx cap add android
+          npm run configure
+          npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android-build/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK Artifact
+        run: |
+          cp android-build/android/app/build/outputs/apk/debug/app-debug.apk Quantum-Analyzer-Android.apk
+          ls -lh Quantum-Analyzer-Android.apk
+
+      - name: Upload APK File
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quantum-Analyzer-Android-APK
+          path: Quantum-Analyzer-Android.apk
+          if-no-files-found: error

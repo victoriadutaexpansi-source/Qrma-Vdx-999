@@ -9,6 +9,7 @@ import {
   getStatus,
 } from './healthModel';
 import { buildReceipt58mmLines } from './thermalPrinter58';
+import { getAndroidBridge } from './androidBridge';
 
 function safeText(text: string): string {
   return String(text ?? '')
@@ -47,7 +48,18 @@ function statusRgb(status: StatusLevel): [number, number, number] {
   return [239, 68, 68]; // rose-500
 }
 
+function docToBase64(doc: jsPDF): string {
+  const dataUri = doc.output('datauristring');
+  const idx = dataUri.indexOf(',');
+  return idx >= 0 ? dataUri.slice(idx + 1) : dataUri;
+}
+
 function triggerDownload(doc: jsPDF, filename: string): void {
+  const bridge = getAndroidBridge();
+  if (bridge?.saveBase64File) {
+    const ok = bridge.saveBase64File(filename, 'application/pdf', docToBase64(doc));
+    if (ok) return;
+  }
   try {
     doc.save(filename);
   } catch {
@@ -348,7 +360,7 @@ export function saveReportPdfA4(
   return filename;
 }
 
-export function saveReceipt58mmPdf(patient: PatientData, scores: number[]): string {
+function buildReceipt58mmDoc(patient: PatientData, scores: number[]): { doc: jsPDF; filename: string } {
   const lines = buildReceipt58mmLines(patient, scores);
   const lineHeight = 3.6;
   const topPad = 6;
@@ -372,6 +384,22 @@ export function saveReceipt58mmPdf(patient: PatientData, scores: number[]): stri
   }
 
   const filename = `Struk-58mm-${makeFileSlug(patient.name)}-${dateStampFile()}.pdf`;
+  return { doc, filename };
+}
+
+export function saveReceipt58mmPdf(patient: PatientData, scores: number[]): string {
+  const { doc, filename } = buildReceipt58mmDoc(patient, scores);
+  triggerDownload(doc, filename);
+  return filename;
+}
+
+export function shareReceipt58mmPdf(patient: PatientData, scores: number[]): string {
+  const { doc, filename } = buildReceipt58mmDoc(patient, scores);
+  const bridge = getAndroidBridge();
+  if (bridge?.shareBase64Pdf) {
+    const ok = bridge.shareBase64Pdf(filename, docToBase64(doc));
+    if (ok) return filename;
+  }
   triggerDownload(doc, filename);
   return filename;
 }

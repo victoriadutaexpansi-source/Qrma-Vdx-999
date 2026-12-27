@@ -137,7 +137,9 @@ export function IntroSplash({ onDone }: IntroSplashProps) {
         <Usb className="w-3.5 h-3.5 shrink-0" />
         <span>
           {connecting
-            ? 'Menghubungkan...'
+            ? hid.transport === 'android-usb'
+              ? 'Menunggu izin USB OTG...'
+              : 'Menghubungkan...'
             : hid.connected
             ? `Terhubung • ${hid.deviceName}`
             : 'Hubungkan'}

@@ -14,6 +14,7 @@ import { IntroSplash } from './components/IntroSplash';
 import { LandscapeStage } from './components/LandscapeStage';
 import { PasienView } from './components/PasienView';
 import { RiwayatView } from './components/RiwayatView';
+import { getAndroidBridge } from './lib/androidBridge';
 import {
   DEMO_PATIENT,
   HistoryRecord,
@@ -58,6 +59,8 @@ export default function App() {
     const syncFullscreen = () => {
       if (window.desktopApp?.isFullscreen) {
         window.desktopApp.isFullscreen().then(setIsFullscreen).catch(() => {});
+      } else if (getAndroidBridge()?.isFullscreen) {
+        setIsFullscreen(Boolean(getAndroidBridge()?.isFullscreen()));
       } else {
         setIsFullscreen(Boolean(document.fullscreenElement));
       }
@@ -70,6 +73,11 @@ export default function App() {
   function handleToggleFullscreen() {
     if (window.desktopApp?.toggleFullscreen) {
       window.desktopApp.toggleFullscreen().then(setIsFullscreen).catch(() => {});
+      return;
+    }
+    const android = getAndroidBridge();
+    if (android?.toggleFullscreen) {
+      setIsFullscreen(android.toggleFullscreen());
       return;
     }
     if (document.fullscreenElement) {

@@ -8,6 +8,7 @@ import {
   Printer,
   RotateCcw,
   Save,
+  Share2,
   Shuffle,
   SlidersHorizontal,
   X,
@@ -36,7 +37,8 @@ import {
   isWebBluetoothSupported,
   printReceiptBluetooth58mm,
 } from '../lib/thermalPrinter58';
-import { saveReceipt58mmPdf, saveReportPdfA4 } from '../lib/pdfReport';
+import { saveReceipt58mmPdf, saveReportPdfA4, shareReceipt58mmPdf } from '../lib/pdfReport';
+import { escapeHtml, getAndroidBridge } from '../lib/androidBridge';
 import { OrganThumb } from './OrganThumb';
 
 interface HasilViewProps {
@@ -272,7 +274,13 @@ export function HasilView({
     }
     try {
       const filename = saveReportPdfA4(patient, scores, overall);
-      setPrintState({ status: 'done', message: `PDF berhasil disimpan: ${filename}` });
+      const isAndroid = Boolean(getAndroidBridge()?.saveBase64File);
+      setPrintState({
+        status: 'done',
+        message: isAndroid
+          ? `PDF tersimpan di folder Download: ${filename}`
+          : `PDF berhasil disimpan: ${filename}`,
+      });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Gagal membuat file PDF.';
       setPrintState({ status: 'error', message: msg });
@@ -282,15 +290,52 @@ export function HasilView({
   function handleSaveReceipt58Pdf() {
     try {
       const filename = saveReceipt58mmPdf(patient, scores);
-      setPrintState({ status: 'done', message: `Struk 58mm tersimpan: ${filename}` });
+      const isAndroid = Boolean(getAndroidBridge()?.saveBase64File);
+      setPrintState({
+        status: 'done',
+        message: isAndroid
+          ? `Struk 58mm tersimpan di Download: ${filename}`
+          : `Struk 58mm tersimpan: ${filename}`,
+      });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Gagal membuat PDF struk 58mm.';
       setPrintState({ status: 'error', message: msg });
     }
   }
 
+  function handleShareReceipt58Pdf() {
+    try {
+      const filename = shareReceipt58mmPdf(patient, scores);
+      setPrintState({ status: 'done', message: `Membuka menu bagikan: ${filename}` });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Gagal membagikan PDF struk 58mm.';
+      setPrintState({ status: 'error', message: msg });
+    }
+  }
+
   function handlePrintReceiptDialog() {
     const lines = buildReceipt58mmLines(patient, scores);
+    const bridge = getAndroidBridge();
+    if (bridge?.printHtml) {
+      const htmlLines = lines
+        .map(
+          (row) =>
+            `<div class="line${row.align === 'center' ? ' center' : ''}${row.bold ? ' bold' : ''}">${escapeHtml(row.text)}</div>`
+        )
+        .join('');
+      const html =
+        '<!doctype html><html><head><meta charset="utf-8"><style>' +
+        '@page { size: 58mm auto; margin: 2mm; }' +
+        'body { font-family: monospace; font-size: 10px; line-height: 1.4; color: #000; margin: 0; padding: 2mm; }' +
+        '.line { white-space: pre; } .center { text-align: center; } .bold { font-weight: bold; }' +
+        '</style></head><body>' +
+        htmlLines +
+        '</body></html>';
+      bridge.printHtml(html, `Struk-Quantum-${patient.name || 'Pasien'}`);
+      setPrintState({ status: 'done', message: 'Dialog cetak Android dibuka.' });
+      return;
+    }
+
     const frame = document.createElement('iframe');
     frame.setAttribute('aria-hidden', 'true');
     frame.style.position = 'fixed';
@@ -756,11 +801,15 @@ export function HasilView({
               </div>
             </div>
 
-            <div className="px-4 py-3 border-t border-[#1d3549] grid grid-cols-2 gap-2">
+            <div
+              className={`px-4 py-3 border-t border-[#1d3549] grid gap-2 ${
+                getAndroidBridge()?.shareBase64Pdf ? 'grid-cols-3' : 'grid-cols-2'
+              }`}
+            >
               <button
                 type="button"
                 onClick={handlePrintReceiptDialog}
-                className="inline-flex items-center justify-center gap-1.5 h-9 rounded-md bg-cyan-500 hover:bg-cyan-400 text-[#041019] text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 rounded-md bg-cyan-500 hover:bg-cyan-400 text-[#041019] text-xs font-semibold cursor-pointer whitespace-nowrap"
               >
                 <Printer className="w-3.5 h-3.5" />
                 Cetak Struk
@@ -768,11 +817,21 @@ export function HasilView({
               <button
                 type="button"
                 onClick={handleSaveReceipt58Pdf}
-                className="inline-flex items-center justify-center gap-1.5 h-9 rounded-md border border-[#1d3549] hover:border-cyan-500/50 text-[#e6f1f8] text-xs font-medium cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 rounded-md border border-[#1d3549] hover:border-cyan-500/50 text-[#e6f1f8] text-xs font-medium cursor-pointer whitespace-nowrap"
               >
                 <FileDown className="w-3.5 h-3.5" />
                 PDF 58mm
               </button>
+              {getAndroidBridge()?.shareBase64Pdf && (
+                <button
+                  type="button"
+                  onClick={handleShareReceipt58Pdf}
+                  className="inline-flex items-center justify-center gap-1.5 h-9 rounded-md border border-emerald-500/40 bg-emerald-950/30 text-emerald-300 text-xs font-medium cursor-pointer whitespace-nowrap"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  Bagikan
+                </button>
+              )}
             </div>
           </div>
         </div>

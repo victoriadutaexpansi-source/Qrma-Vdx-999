@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Trash2 } from 'lucide-react';
+import { getAndroidBridge } from '../lib/androidBridge';
 import {
   HistoryRecord,
   STATUS_COLORS,
@@ -26,6 +27,11 @@ export function RiwayatView({
   function handleCloseApp() {
     if (window.desktopApp?.close) {
       window.desktopApp.close();
+      return;
+    }
+    const android = getAndroidBridge();
+    if (android?.exitApp) {
+      android.exitApp();
       return;
     }
     setClosedOverlay(true);
