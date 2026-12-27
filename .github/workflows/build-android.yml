@@ -10,6 +10,10 @@ on:
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    env:
+      GRADLE_OPTS: -Dorg.gradle.jvmargs="-Xmx2048m -Dfile.encoding=UTF-8"
 
     steps:
       - name: Download Source
@@ -26,13 +30,85 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK 34 & Build Tools
+      - name: Configure Preinstalled Android SDK
+        shell: bash
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK_DIR" ]; then
+            echo "Android SDK tidak ditemukan di runner, mengunduh command-line tools..."
+            SDK_DIR="$HOME/android-sdk"
+            mkdir -p "$SDK_DIR/cmdline-tools"
+            curl -sSL -o /tmp/cmdline-tools.zip \
+              "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+            unzip -q /tmp/cmdline-tools.zip -d "$SDK_DIR/cmdline-tools"
+            mv "$SDK_DIR/cmdline-tools/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
+            rm -f /tmp/cmdline-tools.zip
+          fi
+
+          SDKMANAGER=""
+          if command -v sdkmanager >/dev/null 2>&1; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          elif [ -x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          else
+            FOUND="$(find "$SDK_DIR/cmdline-tools" -maxdepth 3 -name sdkmanager -type f 2>/dev/null | sort -V | tail -n 1 || true)"
+            if [ -n "$FOUND" ]; then
+              SDKMANAGER="$FOUND"
+            fi
+          fi
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "Mengunduh Android cmdline-tools terbaru..."
+            mkdir -p "$SDK_DIR/cmdline-tools"
+            curl -sSL -o /tmp/cmdline-tools.zip \
+              "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+            unzip -q /tmp/cmdline-tools.zip -d /tmp/cmdline-unpack
+            rm -rf "$SDK_DIR/cmdline-tools/latest"
+            mv /tmp/cmdline-unpack/cmdline-tools "$SDK_DIR/cmdline-tools/latest"
+            rm -rf /tmp/cmdline-unpack /tmp/cmdline-tools.zip
+            SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          fi
+
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          echo "$SDK_DIR/platform-tools" >> "$GITHUB_PATH"
+
+          echo "Menggunakan Android SDK: $SDK_DIR"
+          echo "Menggunakan sdkmanager : $SDKMANAGER"
+
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
+          set -o pipefail
+
+          MISSING=""
+          if [ ! -d "$SDK_DIR/platform-tools" ]; then
+            MISSING="$MISSING platform-tools"
+          fi
+          if [ ! -d "$SDK_DIR/platforms/android-34" ]; then
+            MISSING="$MISSING platforms;android-34"
+          fi
+          if [ ! -d "$SDK_DIR/build-tools/34.0.0" ]; then
+            MISSING="$MISSING build-tools;34.0.0"
+          fi
+
+          if [ -n "$MISSING" ]; then
+            echo "Memasang komponen SDK:$MISSING"
+            # shellcheck disable=SC2086
+            "$SDKMANAGER" --sdk_root="$SDK_DIR" $MISSING
+          else
+            echo "Android SDK 34, build-tools 34.0.0, dan platform-tools sudah siap."
+          fi
+
+      - name: Cache Gradle Packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android-build/package.json', 'android-build/configure-android.mjs') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
 
       - name: Install Main Dependencies
         run: npm install --no-audit --no-fund
@@ -51,6 +127,7 @@ jobs:
           npx cap add android
           npm run configure
           npx cap sync android
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
 
       - name: Build Debug APK
         working-directory: android-build/android
@@ -58,10 +135,18 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Rename APK Artifact
+      - name: Prepare APK Artifact
         run: |
-          cp android-build/android/app/build/outputs/apk/debug/app-debug.apk Quantum-Analyzer-Android.apk
+          APK_SRC="android-build/android/app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK_SRC"
+          cp "$APK_SRC" Quantum-Analyzer-Android.apk
           ls -lh Quantum-Analyzer-Android.apk
+          {
+            echo "### Build Quantum Analyzer APK Berhasil"
+            echo "- File: \`Quantum-Analyzer-Android.apk\`"
+            echo "- Ukuran: $(du -h Quantum-Analyzer-Android.apk | cut -f1)"
+            echo "- Dukungan: USB OTG (QRMA 999 \`5608:0808\`), PDF Download, Cetak Android, Layar Penuh Landscape"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK File
         uses: actions/upload-artifact@v4
@@ -69,3 +154,4 @@ jobs:
           name: Quantum-Analyzer-Android-APK
           path: Quantum-Analyzer-Android.apk
           if-no-files-found: error
+          retention-days: 30
